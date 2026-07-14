@@ -1,0 +1,39 @@
+[project]
+name = "filehub"
+version = "0.1.0"
+description = "Gestor de archivos local con agentes de IA. Clasifica, busca y organiza archivos usando LLMs locales para preservar la privacidad."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "ollama>=0.4.0",
+    "sentence-transformers>=3.0.0",
+    "chromadb>=0.5.0",
+    "pymupdf>=1.24.0",
+    "python-docx>=1.1.0",
+    "watchdog>=4.0.0",
+    "click>=8.1.0",
+    "pyyaml>=6.0",
+    "pydantic>=2.0",
+    "rich>=13.0",
+    "pillow>=10.0",
+    "fastapi>=0.115.0",
+    "uvicorn>=0.30.0",
+    "jinja2>=3.1.0",
+]
+
+[project.scripts]
+filehub = "filehub.main:main"
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "pytest-asyncio>=0.24.0",
+    "ruff>=0.6.0",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/filehub"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"

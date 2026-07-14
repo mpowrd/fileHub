@@ -216,3 +216,14 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# FileHub runtime data (local IA data, no se commitea)
+/ia/
+.foldermeta.json
+
+# ChromaDB
+chroma_db/
+
+# Logs
+*.log
+/logs/

@@ -1,0 +1,44 @@
+# Raices gestionadas
+
+managed_roots:
+  - path: "C:/Users/mpord"
+    description: "Raiz principal del usuario"
+
+# Carpetas concretas
+
+folders:
+  - path: "Documents/Facturas"
+    root: "C:/Users/mpord"
+    description: "Facturas y recibos personales de servicios, compras y suscripciones"
+    tags: ["factura", "recibo", "banco", "pago", "luz", "agua", "internet"]
+    priority: 10
+
+  - path: "Documents/Universidad"
+    root: "C:/Users/mpord"
+    description: "Apuntes, trabajos practicos, examenes y material de estudio universitario"
+    tags: ["universidad", "apuntes", "examen", "trabajo", "estudio"]
+    priority: 8
+
+  - path: "Documents/Contratos"
+    root: "C:/Users/mpord"
+    description: "Contratos laborales, de alquiler y documentos legales firmados"
+    tags: ["contrato", "legal", "firma", "alquiler", "trabajo"]
+    priority: 9
+
+  - path: "Documents/Documentacion_Personal"
+    root: "C:/Users/mpord"
+    description: "Documentacion personal, manuales, guias de referencia y notas de estudio autodidacta"
+    tags: ["documentacion", "manual", "guia", "referencia", "notas", "cheatsheet"]
+    priority: 6
+
+  - path: "Multimedia/Fotos"
+    root: "C:/Users/mpord"
+    description: "Fotografias personales, capturas de pantalla e imagenes"
+    tags: ["foto", "imagen", "captura", "screenshot", "selfie"]
+    priority: 5
+
+  - path: "Codigo/Proyectos"
+    root: "C:/Users/mpord"
+    description: "Repositorios de codigo, proyectos de programacion y scripts"
+    tags: ["codigo", "proyecto", "repositorio", "script", "programacion"]
+    priority: 7

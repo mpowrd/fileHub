@@ -1,0 +1,29 @@
+# ── Modelo de lenguaje ──
+llm:
+  model: "qwen2.5:7b"
+  provider: "ollama"
+  host: "http://localhost:11434"
+
+# ── Embeddings ──
+embeddings:
+  model: "intfloat/multilingual-e5-small"
+  dimension: 384
+  device: "cpu"
+
+# ── Indexación ──
+index:
+  db_path: "./ia/index/filehub.db"
+  vector_store_path: "./ia/index/chroma"
+
+# ── Pipeline de clasificación ──
+pipeline:
+  confidence_threshold: 0.9
+  dry_run: true
+  scan_interval_seconds: 30
+
+# ── Zonas del sistema ──
+paths:
+  inbox: "./ia/inbox"
+  quarantine: "./ia/quarantine"
+  logs: "./ia/logs"
+  reports: "./ia/reports"
