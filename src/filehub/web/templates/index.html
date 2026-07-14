@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<div class="stats-grid">
+    <div class="stat-card">
+        <div class="stat-number">{{ total_files }}</div>
+        <div class="stat-label">Archivos indexados</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-number">{{ pending }}</div>
+        <div class="stat-label">Pendientes en inbox</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-number">{{ folders|length }}</div>
+        <div class="stat-label">Carpetas gestionadas</div>
+    </div>
+</div>
+
+<h2>Carpetas</h2>
+<table>
+    <thead>
+        <tr><th>Prioridad</th><th>Ruta</th><th>Descripcion</th><th>Tags</th></tr>
+    </thead>
+    <tbody>
+    {% for f in folders %}
+        <tr>
+            <td>{{ f.priority }}</td>
+            <td>{{ f.path }}</td>
+            <td>{{ f.description[:60] }}</td>
+            <td>{{ f.tags[:5]|join(", ") }}</td>
+        </tr>
+    {% endfor %}
+    </tbody>
+</table>
+
+<h2>Decisiones recientes</h2>
+{% if decisions %}
+<table>
+    <thead>
+        <tr><th>Archivo</th><th>Carpeta</th><th>Confianza</th><th>Estado</th></tr>
+    </thead>
+    <tbody>
+    {% for d in decisions %}
+        <tr>
+            <td>{{ d.file_path }}</td>
+            <td>{{ d.folder_id }}</td>
+            <td>{{ "%.2f"|format(d.confidence) }}</td>
+            <td class="status-{{ d.status.lower() }}">{{ d.status }}</td>
+        </tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p>No hay decisiones todavia. Ejecuta <code>filehub classify</code>.</p>
+{% endif %}
+{% endblock %}

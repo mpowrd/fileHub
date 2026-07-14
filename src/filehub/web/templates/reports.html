@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Informes{% endblock %}
+{% block content %}
+<h2>Informes de clasificacion</h2>
+
+{% if reports %}
+{% for r in reports %}
+    <div class="report-card">
+        <h3>{{ r.name }}</h3>
+        <pre>{{ r.content }}</pre>
+    </div>
+{% endfor %}
+{% else %}
+<p>No hay informes todavia. Ejecuta <code>filehub classify</code> para generar uno.</p>
+{% endif %}
+{% endblock %}

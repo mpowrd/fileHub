@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Buscar{% endblock %}
+{% block content %}
+<h2>Busqueda semantica</h2>
+
+<form method="get" action="/search">
+    <input type="text" name="q" value="{{ query }}" placeholder="Ej: factura de la luz de enero" style="width:70%;padding:8px;font-size:16px;">
+    <button type="submit" style="padding:8px 20px;font-size:16px;">Buscar</button>
+</form>
+
+{% if results %}
+<h3>Resultados ({{ results|length }})</h3>
+<table>
+    <thead>
+        <tr><th>Score</th><th>Archivo</th><th>Fragmento</th></tr>
+    </thead>
+    <tbody>
+    {% for r in results %}
+        <tr>
+            <td>{{ "%.4f"|format(r.score) }}</td>
+            <td>{{ r.file.name }}</td>
+            <td>{{ r.chunk_text[:150] }}</td>
+        </tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% elif query %}
+<p>No se encontraron resultados para "{{ query }}".</p>
+{% endif %}
+{% endblock %}
